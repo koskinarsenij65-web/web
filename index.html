@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошкин Арсений Антонович — Портфолио разработчика</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифты в стиле Tilda: Manrope / Inter + округлый Comfortaa для превью экранов Bard Education -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        bard: ['Comfortaa', 'cursive'],
+                    },
+                    colors: {
+                        tilda: {
+                            white: '#FFFFFF',
+                            gray: '#F7F7F7',
+                            border: '#E5E5E5',
+                            dark: '#111111',
+                            muted: '#666666',
+                            accent: '#FF8562',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Плавная прокрутка к разделам (Требование п. 4) */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FFFFFF;
+            color: #111111;
+        }
+        /* Фирменный переход кнопок в стиле Tilda Zero Block */
+        .tilda-btn-primary {
+            background-color: #111111;
+            color: #FFFFFF;
+            border: 1px solid #111111;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+        .tilda-btn-primary:hover {
+            background-color: #FFFFFF;
+            color: #111111;
+        }
+        .tilda-btn-outline {
+            background-color: transparent;
+            color: #111111;
+            border: 1px solid #111111;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .tilda-btn-outline:hover {
+            background-color: #111111;
+            color: #FFFFFF;
+        }
+    </style>
+    <script>
+        // Объявляем обработчик до загрузки <img>, чтобы избежать ReferenceError при раннем срабатывании onerror
+        window.handleImgError = function(imgEl) {
+            if (!imgEl || imgEl.dataset.fallbackShown) return;
+            imgEl.dataset.fallbackShown = 'true';
+            const filename = imgEl.dataset.filename || imgEl.getAttribute('src');
+            const wrapper = imgEl.parentElement;
+            imgEl.classList.add('hidden');
+            if (wrapper && !wrapper.querySelector('.img-fallback-notice')) {
+                const notice = document.createElement('div');
+                notice.className = 'img-fallback-notice text-center px-4 py-3 text-xs text-[#CCCCCC] font-mono';
+                notice.innerHTML = `<span class="block text-white font-semibold mb-1">Оригинал: ${filename}</span>Положите файл рядом с index.html для отображения.`;
+                wrapper.appendChild(notice);
+            }
+        };
+    </script>
+</head>
+<body class="font-sans antialiased text-[#111111] bg-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. НАВИГАЦИОННОЕ МЕНЮ (<nav>) — Липкая белая шапка в стиле Tilda
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E5]">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between" aria-label="Главное меню">
+            <!-- Логотип-монограмма в стиле Tilda -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-md bg-[#111111] text-white flex items-center justify-center font-semibold text-base tracking-wider group-hover:bg-[#FF8562] transition-colors">
+                    КА
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-semibold text-base text-[#111111]">Кошкин Арсений</span>
+                    <span class="block text-xs text-[#666666]">Python &amp; C# / AR Developer</span>
+                </div>
+            </a>
+
+            <!-- Навигационные ссылки (4 обязательных раздела) -->
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-[#111111]">
+                <li><a href="#home" class="hover:text-[#FF8562] transition-colors py-2">Главная</a></li>
+                <li><a href="#about" class="hover:text-[#FF8562] transition-colors py-2">Обо мне</a></li>
+                <li><a href="#portfolio" class="hover:text-[#FF8562] transition-colors py-2">Портфолио</a></li>
+                <li><a href="#contacts" class="hover:text-[#FF8562] transition-colors py-2">Контакты</a></li>
+            </ul>
+
+            <!-- Кнопка CTA в шапке -->
+            <div class="hidden md:block">
+                <a href="#contacts" class="tilda-btn-outline px-5 py-2.5 rounded-md text-sm font-medium inline-block">
+                    Связаться
+                </a>
+            </div>
+
+            <!-- Бургер-кнопка для мобильных устройств -->
+            <button id="burger-btn" type="button" class="md:hidden p-2.5 rounded-md border border-[#E5E5E5] text-[#111111] hover:bg-[#F7F7F7]" aria-expanded="false" aria-controls="mobile-nav" aria-label="Меню">
+                <svg id="burger-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="burger-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-nav" class="hidden md:hidden bg-white border-b border-[#E5E5E5] px-4 pt-2 pb-5 space-y-1">
+            <a href="#home" class="mobile-link block px-3 py-3 text-base font-medium text-[#111111] hover:bg-[#F7F7F7] rounded-md">Главная</a>
+            <a href="#about" class="mobile-link block px-3 py-3 text-base font-medium text-[#111111] hover:bg-[#F7F7F7] rounded-md">Обо мне</a>
+            <a href="#portfolio" class="mobile-link block px-3 py-3 text-base font-medium text-[#111111] hover:bg-[#F7F7F7] rounded-md">Портфолио</a>
+            <a href="#contacts" class="mobile-link block px-3 py-3 text-base font-medium text-[#111111] hover:bg-[#F7F7F7] rounded-md">Контакты</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. ГЛАВНЫЙ ЭКРАН (#home) — Блок обложки Tilda (CR01 / Zero Block)
+             ===================================================================== -->
+        <section id="home" class="py-16 sm:py-24 lg:py-28 bg-white border-b border-[#E5E5E5]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <!-- Левая текстовая часть -->
+                    <div class="lg:col-span-7">
+                        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#666666] font-medium mb-5">
+                            Портфолио начинающего программиста
+                        </p>
+                        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#111111] leading-[1.12] tracking-tight mb-6">
+                            Кошкин Арсений Антонович
+                        </h1>
+                        <p class="text-lg sm:text-xl text-[#333333] font-normal leading-relaxed mb-8 max-w-2xl">
+                            Разрабатываю прикладные утилиты на <strong class="font-semibold text-[#111111]">Python</strong> и интерактивные мобильные приложения на <strong class="font-semibold text-[#111111]">C# (Unity)</strong> с использованием дополненной реальности <strong class="font-semibold text-[#111111]">Vuforia</strong>.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#portfolio" class="tilda-btn-primary px-8 py-4 rounded-md text-sm sm:text-base font-medium text-center">
+                                Смотреть проекты
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Минималистичная адаптивная векторная SVG-графика в стиле Tilda -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-xl p-6 sm:p-8">
+                            <svg viewBox="0 0 400 220" class="w-full h-auto" role="img" aria-label="Адаптивная векторная схема компетенций Кошкина Арсения">
+                                <rect x="20" y="20" width="360" height="180" rx="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1.5"/>
+                                <circle cx="44" cy="42" r="5" fill="#111111"/>
+                                <circle cx="62" cy="42" r="5" fill="#CCCCCC"/>
+                                <circle cx="80" cy="42" r="5" fill="#CCCCCC"/>
+                                <line x1="20" y1="62" x2="380" y2="62" stroke="#E5E5E5" stroke-width="1.5"/>
+                                <text x="360" y="46" text-anchor="end" fill="#666666" font-family="JetBrains Mono, monospace" font-size="11">developer_card.svg</text>
+
+                                <rect x="42" y="84" width="148" height="92" rx="8" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+                                <text x="58" y="112" fill="#111111" font-family="Inter, sans-serif" font-size="14" font-weight="700">Python 3</text>
+                                <text x="58" y="132" fill="#666666" font-family="Inter, sans-serif" font-size="11">SSH / Paramiko</text>
+                                <text x="58" y="148" fill="#666666" font-family="Inter, sans-serif" font-size="11">Tkinter / Socket</text>
+                                <rect x="58" y="158" width="64" height="6" rx="3" fill="#111111"/>
+
+                                <rect x="210" y="84" width="148" height="92" rx="8" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+                                <text x="226" y="112" fill="#111111" font-family="Inter, sans-serif" font-size="14" font-weight="700">C# &amp; AR</text>
+                                <text x="226" y="132" fill="#666666" font-family="Inter, sans-serif" font-size="11">Unity Engine</text>
+                                <text x="226" y="148" fill="#666666" font-family="Inter, sans-serif" font-size="11">Vuforia SDK</text>
+                                <rect x="226" y="158" width="64" height="6" rx="3" fill="#FF8562"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. РАЗДЕЛ «ОБО МНЕ» (#about) — Простой текстовый блок в стиле Tilda
+             ===================================================================== -->
+        <section id="about" class="py-20 sm:py-24 bg-[#F7F7F7] border-b border-[#E5E5E5]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#666666] font-medium mb-3">01 / Обо мне</p>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mb-6">
+                        Немного о себе
+                    </h2>
+                    <div class="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-10 space-y-4 text-base sm:text-lg text-[#333333] leading-relaxed">
+                        <p>
+                            Я <strong class="font-semibold text-[#111111]">Кошкин Арсений Антонович</strong> — начинающий программист, студент Университета ГУАП.
+                        </p>
+                        <p>
+                            В свободное от учёбы время пишу полезные программы на Python для работы с сетью и пробую себя в создании мобильных приложений на C# в Unity.
+                        </p>
+                        <p>
+                            Стараюсь разбираться в том, как устроены технологии изнутри, и постепенно пополняю своё портфолио реальными учебными и командными проектами.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. РАЗДЕЛ «ПОРТФОЛИО» (#portfolio) — Оригинальные скриншоты по проектам и мини-группам
+             ===================================================================== -->
+        <section id="portfolio" class="py-20 sm:py-24 bg-white border-b border-[#E5E5E5]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-14">
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#666666] font-medium mb-3">02 / Портфолио</p>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight">
+                        Мои проекты
+                    </h2>
+                </div>
+
+                <!-- ===============================================================
+                     ПРОЕКТ 1: «Metrotek control» (Python)
+                     =============================================================== -->
+                <div class="mb-24">
+                    <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-xl p-6 sm:p-10 mb-10">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E5E5E5]">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-white border border-[#E5E5E5] rounded text-xs font-mono text-[#111111] mb-3">
+                                    Проект №1 • Десктопное приложение
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-[#111111]">
+                                    «Metrotek control» — диагностика сети через устройство «Метротек»
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-[#111111] text-white rounded text-xs font-mono">Python</span>
+                                <span class="px-3 py-1.5 bg-white border border-[#E5E5E5] text-[#111111] rounded text-xs font-mono">Tkinter (ttk)</span>
+                                <span class="px-3 py-1.5 bg-white border border-[#E5E5E5] text-[#111111] rounded text-xs font-mono">Paramiko</span>
+                                <span class="px-3 py-1.5 bg-white border border-[#E5E5E5] text-[#111111] rounded text-xs font-mono">Threading</span>
+                            </div>
+                        </div>
+
+                        <p class="text-base text-[#333333] leading-relaxed max-w-4xl">
+                            Программа разработана на языке <strong class="font-semibold text-[#111111]">Python</strong> для диагностики каналов связи через сетевой анализатор <strong class="font-semibold text-[#111111]">«Метротек»</strong>. Приложение подключается к устройству по протоколу SSH (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5]">paramiko</code>), считывает конфигурацию сетевых интерфейсов через <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5]">ifconfig</code>, запускает генерацию и приём тестовых UDP-потоков (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5]">mpt-tx</code> / <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-[#E5E5E5]">mpt-rx</code>) и собирает статистику потерь пакетов, задержки и т.д.
+                        </p>
+                    </div>
+
+                    <!-- Мини-группа 1.1: Интерфейс программы (GUI) -->
+                    <div class="mb-12">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="px-2.5 py-1 bg-[#111111] text-white text-xs font-mono rounded">1.1</span>
+                            <h4 class="text-lg sm:text-xl font-bold text-[#111111]">Интерфейс программы (GUI)</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Скриншот 1 из 6 прикреплённых: image_b398e2_2.png -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Главное окно приложения «Metrotek control»"
+                                     data-desc="Скриншот запущенного окна «Metrotek control» (Tkinter) с вкладками «Подключение» и «Анализ», полями ввода IP/логина/пароля, кнопкой Enter и таблицей сетевых интерфейсов (Name, Work, IP-address, Port Mask, MAC-address).">
+                                <div class="h-64 sm:h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="image_b398e2_2.png" data-filename="image_b398e2_2.png" alt="Главное окно приложения Metrotek control"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666]">image_b398e2_2.png</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-0.5">Главное окно «Metrotek control»</h5>
+                                        <p class="text-sm text-[#666666] mt-1.5">Форма SSH-подключения и таблица параметров портов устройства «Метротек».</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Мини-группа 1.2: Исходный код (ssh.py) — остальные 5 из 6 прикреплённых скриншотов -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="px-2.5 py-1 bg-[#111111] text-white text-xs font-mono rounded">1.2</span>
+                            <h4 class="text-lg sm:text-xl font-bold text-[#111111]">Исходный код приложения (ssh.py)</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Скриншот 2: image_b32f81_2.png -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Функция connect_servis() (часть 2) — генерация UDP-потоков mpt-tx / mpt-rx (ssh.py, строки 144–177)"
+                                     data-desc="Настройка генератора и приёмника UDP-трафика на выбранном порту устройства Метротек, получение параметров созданного потока и обработка исключения socket.gaierror.">
+                                <div class="h-56 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="image_b32f81_2.png" data-filename="image_b32f81_2.png" alt="Код ssh.py: генерация потоков mpt-tx и mpt-rx"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666]">image_b32f81_2.png</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-0.5">Генерация потоков mpt-tx / mpt-rx</h5>
+                                        <p class="text-sm text-[#666666] mt-1.5">Запуск тестового UDP-трафика и обработка ошибок сокета.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 3: image_b32f48_2.png -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Функция connect_servis() (часть 1) — опрос интерфейсов ifconfig (ssh.py, строки 104–138)"
+                                     data-desc="Установка SSH-сессии, отправка команды ifconfig, структурирование вывода по портам, вызов parser() и заполнение таблицы портов и выпадающего списка.">
+                                <div class="h-56 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="image_b32f48_2.png" data-filename="image_b32f48_2.png" alt="Код ssh.py: функция connect_servis часть 1"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666]">image_b32f48_2.png</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-0.5">SSH-сессия и опрос ifconfig</h5>
+                                        <p class="text-sm text-[#666666] mt-1.5">Получение списка сетевых интерфейсов в <code class="font-mono text-xs">connect_servis()</code>.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 4: image_b32f25_2.png -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Обработчики кнопок button1() и button2() с многопоточностью (ssh.py)"
+                                     data-desc="Валидация заполнения полей подключения и параметров потока, очистка таблиц Treeview и запуск фоновых потоков Thread(target=connect_servis) без зависания интерфейса.">
+                                <div class="h-56 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="image_b32f25_2.png" data-filename="image_b32f25_2.png" alt="Код ssh.py: функции button1 и button2"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666]">image_b32f25_2.png</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-0.5">Многопоточный запуск: button1 / button2</h5>
+                                        <p class="text-sm text-[#666666] mt-1.5">Проверка входных данных и запуск потоков <code class="font-mono text-xs">Thread</code>.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 5: image_b32c62_2.png -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Функция graf() — сбор статистики пакетов по SSH (ssh.py, строки 33–67)"
+                                     data-desc="Отправка команды mpt-rx --iface {port} --num 1 --show-stats, парсинг ответа терминала и сохранение показателей потерь пакетов (Lost), максимальной задержки (Max_del) и джиттера (Jitter).">
+                                <div class="h-56 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="image_b32c62_2.png" data-filename="image_b32c62_2.png" alt="Код ssh.py: функция graf()"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666]">image_b32c62_2.png</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-0.5">Сбор телеметрии: функция graf()</h5>
+                                        <p class="text-sm text-[#666666] mt-1.5">Чтение показателей <code class="font-mono text-xs">Lost</code>, <code class="font-mono text-xs">Max_del</code> и <code class="font-mono text-xs">Jitter</code>.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 6: image_b32c40_2.png -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Инициализация окна Tkinter и SSH-клиента Paramiko (ssh.py, строки 1–33)"
+                                     data-desc="Импорт модулей tkinter, ttk, paramiko, time, socket, threading; создание главного окна 1100x450, вкладок Notebook («Подключение», «Анализ», «Настройка», «Управление») и инициализация SSHClient.">
+                                <div class="h-56 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="image_b32c40_2.png" data-filename="image_b32c40_2.png" alt="Код ssh.py: инициализация Tkinter и Paramiko"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666]">image_b32c40_2.png</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-0.5">Инициализация GUI и SSHClient</h5>
+                                        <p class="text-sm text-[#666666] mt-1.5">Настройка вкладок <code class="font-mono text-xs">ttk.Notebook</code> и клиента <code class="font-mono text-xs">paramiko</code>.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===============================================================
+                     ПРОЕКТ 2: «Bard education» (C# + Unity + Vuforia AR)
+                     =============================================================== -->
+                <div>
+                    <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-xl p-6 sm:p-10 mb-10">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#E5E5E5]">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-white border border-[#E5E5E5] rounded text-xs font-mono text-[#111111] mb-3">
+                                    Проект №2 • Мобильное AR-приложение
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-[#111111]">
+                                    «Bard education» — AR-приложение для Клуба Любителей Бардовской Песни («КЛАП»)
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-[#111111] text-white rounded text-xs font-mono">C#</span>
+                                <span class="px-3 py-1.5 bg-white border border-[#E5E5E5] text-[#111111] rounded text-xs font-mono">Unity</span>
+                                <span class="px-3 py-1.5 bg-white border border-[#E5E5E5] text-[#111111] rounded text-xs font-mono">Vuforia AR</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-base text-[#333333] leading-relaxed max-w-4xl">
+                            <p>
+                                Образовательное мобильное приложение <strong class="font-semibold text-[#111111]">«Bard education»</strong> создано по заказу <strong class="font-semibold text-[#111111]">Клуба Любителей Бардовской Песни (сокращённо «КЛАП»)</strong> гимназии им. А.С. Пушкина в городе <strong class="font-semibold text-[#111111]">Сыктывкар</strong> совместно с моим напарником <strong class="font-semibold text-[#111111]">Максимом Зубаревым</strong>.
+                            </p>
+                            <p>
+                                Приложение предназначено для обучения новичков клуба искусству авторской песни и истории знаменитых бардов. Логика приложения написана на языке <strong class="font-semibold text-[#111111]">C#</strong>, а ключевой особенностью проекта стала технология <strong class="font-semibold text-[#111111]">дополненной реальности (AR)</strong>, которую мы внедрили с помощью сервиса <strong class="font-semibold text-[#111111]">Vuforia</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Мини-группа 2.1: Меню и информация о проекте -->
+                    <div class="mb-12">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="px-2.5 py-1 bg-[#111111] text-white text-xs font-mono rounded">2.1</span>
+                            <h4 class="text-lg sm:text-xl font-bold text-[#111111]">Главное меню и информация о проекте</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- Скриншот 8: photo_17_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Главный экран приложения «Bard education»"
+                                     data-desc="Стартовое меню приложения с кнопками навигации: «КЛАП», «Барды», «Аккорды», «Разработчики» и «Выход».">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_17_2026-12-14_17-39-02.jpg" data-filename="photo_17_2026-12-14_17-39-02.jpg" alt="Главное меню Bard education"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_17_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-sm mt-1">Главное меню «Bard education»</h5>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-3 inline-block group-hover:underline">Открыть &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 9: photo_15_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Раздел «Информация о заказчиках» (часть 1) — КЛАП"
+                                     data-desc="Описание клуба «КЛАП» (Клуб Любителей Авторской Песни гимназии им. А.С. Пушкина), объединяющего около 50 учащихся школ и гимназии.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_15_2026-12-14_17-39-02.jpg" data-filename="photo_15_2026-12-14_17-39-02.jpg" alt="Информация о заказчиках КЛАП часть 1"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_15_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-sm mt-1">О заказчиках: клуб «КЛАП» (ч. 1)</h5>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-3 inline-block group-hover:underline">Открыть &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 10: photo_16_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Раздел «Информация о заказчиках» (часть 2) — направления клуба"
+                                     data-desc="Продолжение справки о клубе «КЛАП»: 4 творческих направления (песенное, гитарный бардовский аккомпанемент и др.) под руководством Ирины Генриховны Коновой.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_16_2026-12-14_17-39-02.jpg" data-filename="photo_16_2026-12-14_17-39-02.jpg" alt="Информация о заказчиках КЛАП часть 2"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_16_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-sm mt-1">О заказчиках: направления (ч. 2)</h5>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-3 inline-block group-hover:underline">Открыть &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 11: photo_14_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Экран «Разработчики» — Кошкин Арсений и Максим Зубарев"
+                                     data-desc="Экран авторов приложения «Bard education»: Кошкин Арсений и Максим Зубарев.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_14_2026-12-14_17-39-02.jpg" data-filename="photo_14_2026-12-14_17-39-02.jpg" alt="Экран Разработчики: Кошкин Арсений и Максим Зубарев"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_14_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-sm mt-1">Экран «Разработчики»</h5>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-3 inline-block group-hover:underline">Открыть &rarr;</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Мини-группа 2.2: Дополненная реальность (Vuforia AR) -->
+                    <div class="mb-12">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="px-2.5 py-1 bg-[#111111] text-white text-xs font-mono rounded">2.2</span>
+                            <h4 class="text-lg sm:text-xl font-bold text-[#111111]">Дополненная реальность (C# + Vuforia AR)</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Скриншот 12: photo_7_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Vuforia AR: карточка «Владимир Высоцкий» с 3D-микрофоном"
+                                     data-desc="Распознавание маркера Vlad_Visoqi_scaled.jpg через библиотеку Vuforia: поверх портрета Владимира Высоцкого отображается объёмный ретро-микрофон.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_7_2026-12-14_17-39-02.jpg" data-filename="photo_7_2026-12-14_17-39-02.jpg" alt="AR Vuforia: Владимир Высоцкий с 3D-микрофоном"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_7_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-1">AR-карточка: Владимир Высоцкий</h5>
+                                        <p class="text-sm text-[#666666] mt-1">3D-модель микрофона поверх портрета через Vuforia.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 13: photo_10_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Vuforia AR: карточка «Булат Окуджава» с пластинкой «Мелодия»"
+                                     data-desc="Распознавание маркера Bylat_Okydj_scaled.jpg через Vuforia: поверх портрета Булата Окуджавы появляется 3D-пластинка фирмы «Мелодия».">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_10_2026-12-14_17-39-02.jpg" data-filename="photo_10_2026-12-14_17-39-02.jpg" alt="AR Vuforia: Булат Окуджава с виниловой пластинкой"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_10_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-1">AR-карточка: Булат Окуджава</h5>
+                                        <p class="text-sm text-[#666666] mt-1">3D-пластинка «Мелодия» поверх портрета барда.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 14: photo_13_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Vuforia AR: интерактивная таблица аккордов (C, A, Em, G7, A7, H7)"
+                                     data-desc="Распознавание карточки 2_QR_scaled.jpg в режиме дополненной реальности Vuforia для наглядного изучения гитарных аккордов новичками клуба.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_13_2026-12-14_17-39-02.jpg" data-filename="photo_13_2026-12-14_17-39-02.jpg" alt="AR Vuforia: таблица аккордов C, A, Em, G7, A7, H7"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_13_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-1">AR-обучение гитарным аккордам</h5>
+                                        <p class="text-sm text-[#666666] mt-1">Визуализация аккордов C, A, Em, G7, A7, H7 через Vuforia.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Мини-группа 2.3: Биографии бардов и тексты песен -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="px-2.5 py-1 bg-[#111111] text-white text-xs font-mono rounded">2.3</span>
+                            <h4 class="text-lg sm:text-xl font-bold text-[#111111]">Биографии бардов и тексты песен</h4>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Скриншот 15: photo_8_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Биография Булата Окуджавы (экран 1)"
+                                     data-desc="Историческая справка о фронтовом пути Булата Окуджавы и его первых песнях с переходом в меню и список песен.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_8_2026-12-14_17-39-02.jpg" data-filename="photo_8_2026-12-14_17-39-02.jpg" alt="Биография Булата Окуджавы экран 1"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_8_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-1">Биография: Булат Окуджава (ч. 1)</h5>
+                                        <p class="text-sm text-[#666666] mt-1">Военные годы и начало песенного творчества.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 16: photo_9_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Биография Булата Окуджавы (экран 2)"
+                                     data-desc="Основные вехи биографии Булата Шалвовича Окуджавы (1924–1997) с кнопками перехода в меню и к песням автора.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_9_2026-12-14_17-39-02.jpg" data-filename="photo_9_2026-12-14_17-39-02.jpg" alt="Биография Булата Окуджавы экран 2"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_9_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-1">Биография: Булат Окуджава (ч. 2)</h5>
+                                        <p class="text-sm text-[#666666] mt-1">Годы жизни и становление поэта, певца и актёра.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+
+                            <!-- Скриншот 17: photo_6_2026-12-14_17-39-02.jpg -->
+                            <article class="gallery-item group bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:border-[#111111] transition-all cursor-pointer flex flex-col"
+                                     data-title="Экран текста песни «Музыкант» (Б. Окуджава)"
+                                     data-desc="Встроенный песенник с полным текстом произведения «Музыкант» и кнопкой прослушивания мелодии.">
+                                <div class="h-72 bg-[#141414] flex items-center justify-center p-2 border-b border-[#E5E5E5] relative">
+                                    <img src="photo_6_2026-12-14_17-39-02.jpg" data-filename="photo_6_2026-12-14_17-39-02.jpg" alt="Текст песни Музыкант Булата Окуджавы"
+                                         class="max-h-full max-w-full object-contain"
+                                         onerror="handleImgError(this)">
+                                </div>
+                                <div class="p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-mono text-[#666666] break-all">photo_6_2026-12-14_17-39-02.jpg</span>
+                                        <h5 class="font-semibold text-[#111111] text-base mt-1">Песенник: «Музыкант» (Б. Окуджава)</h5>
+                                        <p class="text-sm text-[#666666] mt-1">Текст песни и кнопка воспроизведения аудиозаписи.</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-[#111111] mt-4 inline-block group-hover:underline">Открыть в полном размере &rarr;</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. РАЗДЕЛ «КОНТАКТЫ» (#contacts) — Форма обратной связи в стиле Tilda
+             ===================================================================== -->
+        <section id="contacts" class="py-20 sm:py-24 bg-[#F7F7F7]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Левая колонка: заголовок и прямые контакты -->
+                    <div class="lg:col-span-5">
+                        <p class="text-xs uppercase tracking-[0.2em] text-[#666666] font-medium mb-3">03 / Контакты</p>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] tracking-tight mb-4">
+                            Обратная связь
+                        </h2>
+                        <p class="text-base text-[#666666] leading-relaxed mb-8">
+                            Открыт к предложениям по стажировке, совместным проектам на Python или C# и вопросам по представленным работам.
+                        </p>
+
+                        <div class="space-y-4 bg-white border border-[#E5E5E5] rounded-xl p-6">
+                            <div>
+                                <span class="block text-xs uppercase tracking-wider text-[#666666] mb-1">Телефон</span>
+                                <a href="tel:+79120000000" class="text-base font-semibold text-[#111111] hover:text-[#FF8562] transition-colors">
+                                    +7 (912) 000-00-00
+                                </a>
+                            </div>
+                            <div class="pt-3 border-t border-[#F0F0F0]">
+                                <span class="block text-xs uppercase tracking-wider text-[#666666] mb-1">Электронная почта</span>
+                                <a href="mailto:arseniy.koshkin@mail.ru" class="text-base font-semibold text-[#111111] hover:text-[#FF8562] transition-colors">
+                                    arseniy.koshkin@mail.ru
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Тег <form> с <input> и <textarea> + валидация @ -->
+                    <div class="lg:col-span-7">
+                        <form id="feedback-form" novalidate class="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-10 space-y-6">
+                            <div>
+                                <label for="field-name" class="block text-sm font-medium text-[#111111] mb-2">
+                                    Ваше имя
+                                </label>
+                                <input type="text" id="field-name" name="name" placeholder="Введите ваше имя"
+                                       class="w-full px-4 py-3.5 rounded-md bg-white border border-[#CCCCCC] text-[#111111] placeholder-[#999999] focus:outline-none focus:border-[#111111] transition-colors">
+                                <p id="err-name" class="hidden text-xs text-red-600 mt-1.5">Пожалуйста, укажите ваше имя.</p>
+                            </div>
+
+                            <div>
+                                <label for="field-email" class="block text-sm font-medium text-[#111111] mb-2">
+                                    Email
+                                </label>
+                                <input type="email" id="field-email" name="email" placeholder="name@example.ru"
+                                       class="w-full px-4 py-3.5 rounded-md bg-white border border-[#CCCCCC] text-[#111111] placeholder-[#999999] focus:outline-none focus:border-[#111111] transition-colors">
+                                <p id="err-email" class="hidden text-xs text-red-600 mt-1.5">Введите корректный Email (обязательно наличие символа @).</p>
+                            </div>
+
+                            <div>
+                                <label for="field-message" class="block text-sm font-medium text-[#111111] mb-2">
+                                    Сообщение
+                                </label>
+                                <textarea id="field-message" name="message" rows="4" placeholder="Текст вашего сообщения..."
+                                          class="w-full px-4 py-3.5 rounded-md bg-white border border-[#CCCCCC] text-[#111111] placeholder-[#999999] focus:outline-none focus:border-[#111111] transition-colors resize-y"></textarea>
+                                <p id="err-message" class="hidden text-xs text-red-600 mt-1.5">Пожалуйста, введите текст сообщения.</p>
+                            </div>
+
+                            <!-- Уведомление об успешной отправке -->
+                            <div id="form-ok" class="hidden p-4 rounded-md bg-[#F7F7F7] border border-[#111111] text-sm text-[#111111]">
+                                <strong>Спасибо!</strong> Ваше сообщение отправлено. Кошкин Арсений свяжется с вами по указанному Email.
+                            </div>
+
+                            <button type="submit" class="tilda-btn-primary w-full sm:w-auto px-10 py-4 rounded-md text-sm sm:text-base font-medium cursor-pointer">
+                                Отправить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         6. ФУТЕР САЙТА (<footer>) — Строгий подвал в стиле Tilda
+         ===================================================================== -->
+    <footer class="bg-[#111111] text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Копирайт и год создания -->
+                <div class="text-center md:text-left">
+                    <p class="text-sm font-medium text-white">
+                        &copy; 2026 Кошкин Арсений Антонович. Все права защищены.
+                    </p>
+                    <p class="text-xs text-[#999999] mt-1">
+                        Портфолио разработчика • Python, C#, Unity &amp; Vuforia AR
+                    </p>
+                </div>
+
+                <!-- Кликабельные телефон и email -->
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm">
+                    <a href="tel:+79120000000" class="text-[#E5E5E5] hover:text-[#FF8562] transition-colors">
+                        +7 (912) 000-00-00
+                    </a>
+                    <span class="text-[#444444] hidden sm:inline">/</span>
+                    <a href="mailto:arseniy.koshkin@mail.ru" class="text-[#E5E5E5] hover:text-[#FF8562] transition-colors">
+                        arseniy.koshkin@mail.ru
+                    </a>
+                </div>
+
+                <!-- Иконки соцсетей со ссылками (GitHub, Telegram, VK) -->
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                       class="w-10 h-10 rounded-full border border-[#333333] flex items-center justify-center text-white hover:border-white hover:bg-white hover:text-[#111111] transition-all">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                    </a>
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"
+                       class="w-10 h-10 rounded-full border border-[#333333] flex items-center justify-center text-white hover:border-white hover:bg-white hover:text-[#111111] transition-all">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </a>
+                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"
+                       class="w-10 h-10 rounded-full border border-[#333333] flex items-center justify-center text-white hover:border-white hover:bg-white hover:text-[#111111] transition-all">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         МОДАЛЬНОЕ ОКНО (LIGHTBOX) ДЛЯ ПРОСМОТРА СКРИНШОТОВ В ПОЛНОМ РАЗМЕРЕ
+         ===================================================================== -->
+    <div id="modal-box" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+        <div class="w-full max-w-3xl bg-white rounded-xl overflow-hidden shadow-2xl border border-[#E5E5E5]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-[#E5E5E5]">
+                <h3 id="modal-heading" class="font-semibold text-[#111111] text-base pr-4">Просмотр</h3>
+                <button id="modal-close" type="button" class="p-2 rounded-md text-[#666666] hover:text-[#111111] hover:bg-[#F7F7F7]" aria-label="Закрыть">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="bg-[#181818] p-4 flex justify-center">
+                <img id="modal-image" src="" alt="Скриншот проекта" class="max-h-[60vh] w-auto object-contain rounded">
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-[#E5E5E5]">
+                <p id="modal-text" class="text-sm text-[#333333] leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: БУРГЕР-МЕНЮ, ЛАЙТБОКС И ВАЛИДАЦИЯ ФОРМЫ
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Мобильное бургер-меню
+            const burgerBtn = document.getElementById('burger-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const burgerOpen = document.getElementById('burger-open');
+            const burgerClose = document.getElementById('burger-close');
+
+            if (burgerBtn && mobileNav) {
+                burgerBtn.addEventListener('click', () => {
+                    const isHidden = mobileNav.classList.toggle('hidden');
+                    burgerBtn.setAttribute('aria-expanded', String(!isHidden));
+                    burgerOpen.classList.toggle('hidden', !isHidden);
+                    burgerClose.classList.toggle('hidden', isHidden);
+                });
+
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileNav.classList.add('hidden');
+                        burgerBtn.setAttribute('aria-expanded', 'false');
+                        burgerOpen.classList.remove('hidden');
+                        burgerClose.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Модальное окно (Lightbox) для просмотра скриншотов
+            const modalBox = document.getElementById('modal-box');
+            const modalClose = document.getElementById('modal-close');
+            const modalHeading = document.getElementById('modal-heading');
+            const modalImage = document.getElementById('modal-image');
+            const modalText = document.getElementById('modal-text');
+
+            document.querySelectorAll('.gallery-item').forEach(card => {
+                card.addEventListener('click', () => {
+                    const img = card.querySelector('img');
+                    modalHeading.textContent = card.dataset.title || 'Просмотр скриншота';
+                    modalText.textContent = card.dataset.desc || '';
+                    if (img && img.getAttribute('src')) {
+                        modalImage.src = img.src;
+                        modalImage.alt = img.alt || 'Скриншот проекта';
+                        modalImage.classList.remove('hidden');
+                    } else {
+                        modalImage.classList.add('hidden');
+                    }
+                    modalBox.classList.remove('hidden');
+                    document.body.classList.add('overflow-hidden');
+                });
+            });
+
+            function closeModal() {
+                modalBox.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            if (modalClose) {
+                modalClose.addEventListener('click', closeModal);
+            }
+            if (modalBox) {
+                modalBox.addEventListener('click', (e) => {
+                    if (e.target === modalBox) closeModal();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modalBox && !modalBox.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // 3. Валидация формы обратной связи (проверка имени, наличия @ в Email и текста сообщения)
+            const feedbackForm = document.getElementById('feedback-form');
+            if (feedbackForm) {
+                const fieldName = document.getElementById('field-name');
+                const fieldEmail = document.getElementById('field-email');
+                const fieldMessage = document.getElementById('field-message');
+                const errName = document.getElementById('err-name');
+                const errEmail = document.getElementById('err-email');
+                const errMessage = document.getElementById('err-message');
+                const formOk = document.getElementById('form-ok');
+
+                feedbackForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    let isValid = true;
+
+                    if (!fieldName.value.trim()) {
+                        errName.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        errName.classList.add('hidden');
+                    }
+
+                    const emailVal = fieldEmail.value.trim();
+                    if (!emailVal || !emailVal.includes('@')) {
+                        errEmail.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        errEmail.classList.add('hidden');
+                    }
+
+                    if (!fieldMessage.value.trim()) {
+                        errMessage.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        errMessage.classList.add('hidden');
+                    }
+
+                    if (isValid) {
+                        formOk.classList.remove('hidden');
+                        feedbackForm.reset();
+                    } else {
+                        formOk.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
